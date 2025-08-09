@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Share Lokasi Anda</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+      background-color: #f7f7f7;
+    }
+    button {
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #357ae8;
+    }
+    #status {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h2>Klik tombol untuk lihat lokasi Anda di Google Maps</h2>
+  <button onclick="showLocation()">Tunjukkan Lokasi</button>
+  <p id="status"></p>
+
+  <script>
+    function showLocation() {
+      const status = document.getElementById('status');
+      if (navigator.geolocation) {
+        status.textContent = 'Mencari lokasi...';
+        navigator.geolocation.getCurrentPosition(
+          function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            const mapsUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+            window.location.href = mapsUrl;
+          },
+          function(error) {
+            switch(error.code) {
+              case error.PERMISSION_DENIED:
+                status.textContent = 'Pengguna menolak akses lokasi.';
+                break;
+              case error.POSITION_UNAVAILABLE:
+                status.textContent = 'Informasi lokasi tidak tersedia.';
+                break;
+              case error.TIMEOUT:
+                status.textContent = 'Permintaan lokasi timeout.';
+                break;
+              default:
+                status.textContent = 'Terjadi kesalahan saat mengambil lokasi.';
+            }
+          }
+        );
+      } else {
+        status.textContent = 'Browser tidak mendukung Geolocation.';
+      }
+    }
+  </script>
+</body>
+</html>
